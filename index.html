@@ -18,7 +18,14 @@
       --border: #cbd5e1;
     }
     * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
     /* ส่วนหัวพร้อมโลโก้โรงเรียน */
     header {
@@ -79,7 +86,13 @@
       .header-text { text-align: center; }
     }
 
-    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .container {
+      max-width: 900px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
 
     /* กล่องอัปโหลดไฟล์ */
     .upload-box {
@@ -238,6 +251,14 @@
       border-color: #fde68a;
       color: #b45309;
     }
+
+    /* ส่วนท้ายเครดิตผู้จัดทำ */
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -252,8 +273,8 @@
     </div>
 
     <div class="header-text">
-      <h1>ระบบค้นหาข้อมูลนักเรียน โรงเรียนเซนต์โยเซฟนครสวรรค์</h1>
-      <p>ภาคเรียนที่ 2 ประจำปีการศึกษา 2569 (ระดับชั้น ป.1 – ม.4)</p>
+      <h1>ระบบค้นหารายชื่อนักเรียน โรงเรียนเซนต์โยเซฟนครสวรรค์</h1>
+      <p>ภาคเรียนที่ 2 ประจำปีการศึกษา 2569 (ระดับชั้นประถมศึกษาปีที่ 1 – ชั้นมัธยมศึกษาปีที่ 6)</p>
     </div>
   </div>
 </header>
@@ -328,6 +349,10 @@
     <div id="dRemarkBox" style="display:none;"></div>
   </div>
 </div>
+
+<footer>
+  จัดทำโดย ม.อารีรัตน์ สุทธิจิตรานนท์ (ม.เอี้ยง)
+</footer>
 
 <script>
   // โลโก้ SVG เริ่มต้นของโรงเรียนเซนต์โยเซฟนครสวรรค์ (ตราโล่ ส.ย.น. / SJS)
