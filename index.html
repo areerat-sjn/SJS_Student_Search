@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบค้นหาข้อมูลนักเรียน - โรงเรียนเซนต์โยเซฟนครสวรรค์</title>
+  <!-- ไอคอนบนแท็บเบราว์เซอร์ (Favicon) -->
+  <link id="pageFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%231e3a8a' stroke='%23f59e0b' stroke-width='6'/%3E%3Cpath d='M35 34 H85 V63 C85 81 60 93 60 93 C60 93 35 81 35 63 Z' fill='%23ffffff' stroke='%23f59e0b' stroke-width='3'/%3E%3Ctext x='60' y='67' font-family='sans-serif' font-size='20' font-weight='bold' fill='%231e3a8a' text-anchor='middle'%3ESJS%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
@@ -106,14 +108,27 @@
       cursor: pointer;
     }
     .upload-box:hover, .upload-box.dragover { background: #eff6ff; border-color: var(--primary); }
+    .upload-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
     .upload-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--primary);
       color: white;
       padding: 8px 18px;
       border-radius: 8px;
       font-weight: 600;
-      margin-top: 8px;
+      margin-top: 10px;
       cursor: pointer;
     }
     .status-bar { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
@@ -147,12 +162,27 @@
       outline: none;
       transition: 0.2s;
     }
+    select {
+      background-color: #f8fafc;
+      font-weight: 600;
+      color: var(--primary);
+      min-width: 150px;
+    }
     select:focus, input[type="text"]:focus {
       border-color: var(--primary-light);
       box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
     }
     .search-wrapper { position: relative; flex: 1; min-width: 260px; }
-    #searchInput { width: 100%; padding-right: 40px; }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+    #searchInput { width: 100%; padding-left: 42px; padding-right: 40px; }
     .clear-btn {
       position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
       background: none; border: none; font-size: 1.2rem; color: var(--muted);
@@ -223,6 +253,9 @@
       border-radius: 8px;
       font-weight: 600;
       font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .info-grid {
       display: grid;
@@ -235,7 +268,14 @@
       border-radius: 8px;
       border: 1px solid #e2e8f0;
     }
-    .info-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    .info-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
     .info-value { font-size: 1.05rem; font-weight: 600; color: var(--text); }
     .remark-alert {
       margin-top: 14px;
@@ -282,9 +322,15 @@
 <div class="container">
   <!-- ส่วนนำเข้าไฟล์ Excel -->
   <div class="upload-box" id="dropZone" onclick="document.getElementById('fileInput').click()">
+    <div class="upload-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+    </div>
     <div><strong>นำเข้าไฟล์รายชื่อนักเรียน (.xlsx)</strong></div>
     <div style="font-size:0.9rem; color:#64748b;">ลากไฟล์ Excel ทั้งหมด (ป.1 - ม.6) มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</div>
-    <div class="upload-btn">เลือกไฟล์ Excel</div>
+    <div class="upload-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      เลือกไฟล์ Excel
+    </div>
     <input type="file" id="fileInput" multiple accept=".xlsx,.xls" style="display:none" />
     <div class="status-bar" id="statusBar">ยังไม่ได้นำเข้าข้อมูล (ระบบจะจดจำข้อมูลไว้ในเบราว์เซอร์ให้อัตโนมัติหลังนำเข้าครั้งแรก)</div>
   </div>
@@ -292,8 +338,8 @@
   <!-- ส่วนค้นหา -->
   <div class="search-card">
     <div class="filter-row">
-      <select id="gradeFilter">
-        <option value="ALL">ทุกระดับชั้น</option>
+      <select id="gradeFilter" title="เลือกระดับชั้น">
+        <option value="ALL">🎓 ทุกระดับชั้น</option>
         <option value="ป.1">ป.1</option>
         <option value="ป.2">ป.2</option>
         <option value="ป.3">ป.3</option>
@@ -304,9 +350,14 @@
         <option value="ม.2">ม.2</option>
         <option value="ม.3">ม.3</option>
         <option value="ม.4">ม.4</option>
+        <option value="ม.5">ม.5</option>
+        <option value="ม.6">ม.6</option>
       </select>
 
       <div class="search-wrapper">
+        <span class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
         <input type="text" id="searchInput" placeholder="พิมพ์ชื่อ, นามสกุล หรือเลขประจำตัวนักเรียน..." autocomplete="off" />
         <button class="clear-btn" id="clearBtn" title="ล้างคำค้นหา">✕</button>
         <div class="autocomplete-list" id="autocompleteList"></div>
@@ -321,7 +372,7 @@
   <div class="detail-card" id="detailCard">
     <div class="detail-header">
       <div>
-        <div style="font-size:0.85rem; color:#64748b;">ชื่อ - นามสกุลนักเรียน</div>
+        <div style="font-size:0.85rem; color:#64748b;">👤 ชื่อ - นามสกุลนักเรียน</div>
         <h2 class="student-title" id="dName">-</h2>
       </div>
       <div class="student-id-badge" id="dId">รหัสประจำตัว: -</div>
@@ -329,19 +380,19 @@
 
     <div class="info-grid">
       <div class="info-item">
-        <div class="info-label">ระดับชั้น / ห้องเรียน</div>
+        <div class="info-label">🏫 ระดับชั้น / ห้องเรียน</div>
         <div class="info-value" id="dRoom">-</div>
       </div>
       <div class="info-item">
-        <div class="info-label">เลขที่ในห้อง</div>
+        <div class="info-label">🔢 เลขที่ในห้อง</div>
         <div class="info-value" id="dNo">-</div>
       </div>
       <div class="info-item">
-        <div class="info-label">แผนการเรียน / ห้องเรียนพิเศษ</div>
+        <div class="info-label">📘 แผนการเรียน / ห้องเรียนพิเศษ</div>
         <div class="info-value" id="dTrack">-</div>
       </div>
       <div class="info-item" style="grid-column: 1 / -1;">
-        <div class="info-label">ครูประจำชั้น</div>
+        <div class="info-label">👩‍🏫 ครูประจำชั้น</div>
         <div class="info-value" id="dTeachers">-</div>
       </div>
     </div>
@@ -372,6 +423,7 @@
   let selectedIndex = -1;
 
   const schoolLogoImg = document.getElementById('schoolLogoImg');
+  const pageFavicon = document.getElementById('pageFavicon');
   const logoInput = document.getElementById('logoInput');
   const fileInput = document.getElementById('fileInput');
   const dropZone = document.getElementById('dropZone');
@@ -386,6 +438,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     const savedLogo = localStorage.getItem('sjs_school_logo');
     schoolLogoImg.src = savedLogo || DEFAULT_SJS_LOGO;
+    if (savedLogo) pageFavicon.href = savedLogo;
 
     const saved = localStorage.getItem('sjs_students_2569');
     if (saved) {
@@ -396,7 +449,7 @@
     }
   });
 
-  // เปลี่ยนและบันทึกรูปโลโก้โรงเรียน
+  // เปลี่ยนและบันทึกรูปโลโก้โรงเรียน (อัปเดตทั้งโลโก้หัวเว็บและไอคอนแท็บเบราว์เซอร์)
   logoInput.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -404,6 +457,7 @@
     reader.onload = (ev) => {
       const base64Img = ev.target.result;
       schoolLogoImg.src = base64Img;
+      pageFavicon.href = base64Img;
       try {
         localStorage.setItem('sjs_school_logo', base64Img);
       } catch (err) {
@@ -466,7 +520,7 @@
         else if (sheetName.includes('อังกฤษ')) track = 'ห้องเรียนภาษาอังกฤษ';
         else if (sheetName.includes('เทคโน')) track = 'ห้องเรียนเทคโนโลยี';
 
-        const gradeMatch = room.match(/(ป\.\s*\d+|ม\.\s*\d+)/);
+        const gradeMatch = room.match(/(ป\.\s*[1-6]|ม\.\s*[1-6])/);
         const grade = gradeMatch ? gradeMatch[1].replace(/\s+/g, '') : room;
 
         let headerRowIdx = -1;
@@ -567,7 +621,7 @@
     autocompleteList.style.display = 'none';
 
     document.getElementById('dName').textContent = st.name;
-    document.getElementById('dId').textContent = `รหัสประจำตัว: ${st.id}`;
+    document.getElementById('dId').textContent = `🪪 รหัสประจำตัว: ${st.id}`;
     document.getElementById('dRoom').textContent = st.room;
     document.getElementById('dNo').textContent = st.no || '-';
     document.getElementById('dTrack').textContent = st.track;
@@ -577,7 +631,7 @@
     if (st.remark) {
       remarkBox.style.display = 'block';
       remarkBox.className = st.remark.includes('ย้าย') ? 'remark-alert remark-move' : 'remark-alert';
-      remarkBox.textContent = `หมายเหตุ: ${st.remark}`;
+      remarkBox.textContent = `⚠️ หมายเหตุ: ${st.remark}`;
     } else {
       remarkBox.style.display = 'none';
     }
